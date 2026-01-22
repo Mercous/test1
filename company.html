@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космогенезис | Компания</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="company.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body class="company-page">
+    <!-- Анимированный фон -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <!-- Упрощенная шапка для страницы компании -->
+    <header class="company-header">
+        <nav class="company-nav">
+            <a href="index.html" class="nav-link pixel-button">Главное Меню</a>
+            <div class="company-title">
+                <h1>КОМПАНИЯ</h1>
+            </div>
+            <a href="universe-map.html" class="nav-link pixel-button">Карта Вселенной</a>
+        </nav>
+    </header>
+
+    <!-- Основной контент компании -->
+    <main class="company-main">
+        <div class="container">
+            <!-- Прогресс выполнения сюжета -->
+            <section class="progress-section">
+                <h2 class="section-title">Прогресс Сюжета</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span>Выполнено: 0/4 глав</span>
+                        <span>0% завершено</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Список глав -->
+            <section class="chapters-section">
+                <h2 class="section-title">Главы Сюжета</h2>
+                <div class="chapters-list">
+                    <!-- Глава 1 - активная -->
+                    <div class="chapter-item active" data-chapter="1">
+                        <div class="chapter-header">
+                            <div class="chapter-marker">
+                                <div class="marker-circle"></div>
+                                <div class="marker-line"></div>
+                            </div>
+                            <div class="chapter-info">
+                                <h3>Глава 1: Истина Системы</h3>
+                                <span class="chapter-status">Доступно</span>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <div class="chapter-description">
+                                <p>Вы узнаете шокирующую правду о Системе и встречаете загадочную Тень, предлагающую сделку...</p>
+                            </div>
+                            <button class="chapter-review pixel-button" onclick="location.href='chapter1.html'">Начать Главу</button>
+                        </div>
+                    </div>
+
+                    <!-- Глава 2 - недоступна -->
+                    <div class="chapter-item locked" data-chapter="2">
+                        <div class="chapter-header">
+                            <div class="chapter-marker">
+                                <div class="marker-circle"></div>
+                                <div class="marker-line"></div>
+                            </div>
+                            <div class="chapter-info">
+                                <h3>Глава 2: Хранитель Хроноса</h3>
+                                <span class="chapter-status coming-soon">Скоро</span>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <div class="chapter-description">
+                                <p>Вы встречаете Хранителя Времени, который раскрывает тайны Хроноса и учит вас основам управления временем...</p>
+                            </div>
+                            <div class="coming-soon-overlay">
+                                <span>Доступно после завершения Главы 1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Глава 3 - недоступна -->
+                    <div class="chapter-item locked" data-chapter="3">
+                        <div class="chapter-header">
+                            <div class="chapter-marker">
+                                <div class="marker-circle"></div>
+                                <div class="marker-line"></div>
+                            </div>
+                            <div class="chapter-info">
+                                <h3>Глава 3: Нексус Битв</h3>
+                                <span class="chapter-status coming-soon">Скоро</span>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <div class="chapter-description">
+                                <p>Вас призывают в Нексус Битв - место, где демиурги сражаются за право стать верховным творцом...</p>
+                            </div>
+                            <div class="coming-soon-overlay">
+                                <span>Доступно после завершения Главы 2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Глава 4 - недоступна -->
+                    <div class="chapter-item locked" data-chapter="4">
+                        <div class="chapter-header">
+                            <div class="chapter-marker">
+                                <div class="marker-circle"></div>
+                                <div class="marker-line"></div>
+                            </div>
+                            <div class="chapter-info">
+                                <h3>Глава 4: Истина Мультивселенной</h3>
+                                <span class="chapter-status coming-soon">Скоро</span>
+                            </div>
+                        </div>
+                        <div class="chapter-content">
+                            <div class="chapter-description">
+                                <p>Финальное противостояние раскрывает шокирующую правду о мультивселенной и вашей роли в ней...</p>
+                            </div>
+                            <div class="coming-soon-overlay">
+                                <span>Доступно после завершения Главы 3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Достижения -->
+            <section class="achievements-section">
+                <h2 class="section-title">Достижения</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-item locked">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-info">
+                            <h4>Первый Шаг</h4>
+                            <p>Завершите Главу 1</p>
+                        </div>
+                        <div class="achievement-date">-</div>
+                    </div>
+                    
+            </section>
+        </div>
+    </main>
+
+    <!-- Силуэт персонажа -->
+    <div class="silhouette-container">
+        <div class="silhouette-character" id="companySilhouette">
+            <div class="silhouette-dialog" style="display: none;">
+                <div class="dialog-text">
+                    "Твое путешествие начинается, Демиург. Сделай свой первый выбор мудро..."
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="company.js"></script>
+</body>
+</html>

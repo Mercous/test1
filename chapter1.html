@@ -1,0 +1,120 @@
+<!-- chapter1.html - исправленная версия -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космогенезис | Глава 1: Хроносфера и Тень</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chapter.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body class="chapter-page cosmic-bg">
+    <!-- Анимированный фон -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <!-- Системные эффекты -->
+    <div class="system-effects">
+        <div class="system-grid"></div>
+        <div class="energy-flow" style="top: 30%; animation-delay: 0s;"></div>
+        <div class="energy-flow" style="top: 60%; animation-delay: 1s;"></div>
+        <div class="energy-flow" style="top: 80%; animation-delay: 2s;"></div>
+    </div>
+
+   
+
+    <!-- Контейнер новеллы -->
+    <main class="novel-container">
+        <!-- Диалоговая система -->
+        <div class="dialog-container" id="dialogContainer">
+            <div class="dialog-highlight"></div>
+            <!-- Имя говорящего -->
+            <div class="speaker-name" id="speakerName">ＳＹＳＴＥＭ</div>
+            
+            <!-- Текст диалога -->
+            <div class="dialog-text" id="dialogText">
+                【Инициализация...】
+            </div>
+            
+            <!-- Индикатор продолжения -->
+            <div class="continue-indicator" id="continueIndicator">▼ НАЖМИТЕ ДЛЯ ПРОДОЛЖЕНИЯ</div>
+        </div>
+        
+        <!-- Персонажи -->
+        <div class="characters-container">
+            <!-- Персонаж Системы -->
+            <div class="character system-character" id="systemChar">
+                <div class="character-image">
+                    <div class="system-core"></div>
+                </div>
+                <div class="character-glow"></div>
+            </div>
+            
+            <!-- Персонаж Тени -->
+            <div class="character silhouette-character" id="silhouetteChar">
+                <div class="character-image">
+                    <div class="silhouette-aura"></div>
+                </div>
+                <div class="character-glow"></div>
+            </div>
+            
+            <!-- Персонаж Игрока -->
+            <div class="character player-character" id="playerChar">
+                <div class="character-image">
+                    <div class="player-essence"></div>
+                </div>
+                <div class="character-glow"></div>
+            </div>
+        </div>
+        
+        <!-- Интерактивные выборы -->
+        <div class="choices-container" id="choicesContainer">
+            <!-- Выборы будут добавляться динамически -->
+        </div>
+        
+        <!-- Прогресс главы -->
+        <div class="chapter-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="chapterProgress"></div>
+            </div>
+            <span class="progress-text" id="progressText">Глава 1: Хроносфера и Тень</span>
+        </div>
+    </main>
+
+    <!-- Быстрое меню -->
+    <div class="quick-menu">
+        <button class="quick-btn" id="autoPlayBtn" title="Автопрокрутка (Ctrl+A)">AUTO</button>
+        <button class="quick-btn" id="skipBtn" title="Пропустить до выбора (Ctrl+S)">SKIP</button>
+        <button class="quick-btn" id="saveBtn" title="Сохранить игру">SAVE</button>
+        <button class="quick-btn" id="loadBtn" title="Загрузить игру">LOAD</button>
+        <button class="quick-btn" id="logBtn" title="Показать историю">LOG</button>
+    </div>
+
+    <!-- Кнопка возврата -->
+    <a href="company.html" class="back-button pixel-button">
+        ← Назад
+    </a>
+
+    <!-- Индикатор сохранения -->
+    <div class="save-indicator" id="saveIndicator">
+        Игра сохранена
+    </div>
+
+    <!-- История диалогов -->
+    <div class="dialog-log" id="dialogLog">
+        <div class="log-header">
+            <h3>История диалогов</h3>
+            <button class="close-log" id="closeLog">×</button>
+        </div>
+        <div class="log-content" id="logContent"></div>
+    </div>
+
+    <!-- Подсказка по горячим клавишам -->
+    <div class="hotkey-hint">
+        Ctrl+A: Автопрокрутка • Ctrl+S: Пропуск • Пробел: Далее
+    </div>
+
+    <script src="chapter1.js"></script>
+</body>
+</html>

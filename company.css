@@ -1,0 +1,456 @@
+/* Стили для страницы компании */
+.company-page {
+    background: var(--darker-bg);
+    min-height: 100vh;
+}
+
+.company-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10, 15, 35, 0.95);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--secondary);
+}
+
+.company-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.company-title h1 {
+    font-size: 1.2rem;
+    background: linear-gradient(45deg, var(--neon-blue), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+.company-main {
+    padding: 120px 2rem 2rem;
+    min-height: 100vh;
+}
+
+/* Секция прогресса */
+.progress-section {
+    margin-bottom: 3rem;
+}
+
+.progress-container {
+    background: rgba(20, 25, 55, 0.6);
+    border: 2px solid rgba(138, 180, 248, 0.3);
+    padding: 2rem;
+    border-radius: 0;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--secondary);
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 1s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text);
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Список глав */
+.chapters-section {
+    margin-bottom: 3rem;
+}
+
+.chapters-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chapter-item {
+    background: rgba(20, 25, 55, 0.6);
+    border: 2px solid rgba(138, 180, 248, 0.3);
+    border-radius: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.chapter-item.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(255, 110, 199, 0.3);
+}
+
+.chapter-item.locked {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+}
+
+.chapter-header {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    background: rgba(15, 20, 45, 0.8);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.chapter-item.active .chapter-header {
+    background: rgba(255, 110, 199, 0.1);
+}
+
+.chapter-header:hover {
+    background: rgba(138, 180, 248, 0.1);
+}
+
+.chapter-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 1.5rem;
+    position: relative;
+}
+
+.marker-circle {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--secondary);
+    border-radius: 50%;
+    background: var(--darker-bg);
+    position: relative;
+    z-index: 2;
+}
+
+.chapter-item.active .marker-circle {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.chapter-item.locked .marker-circle {
+    border-color: var(--text);
+    background: transparent;
+}
+
+.marker-line {
+    width: 2px;
+    height: 40px;
+    background: var(--secondary);
+    margin-top: -1px;
+}
+
+.chapter-item:last-child .marker-line {
+    display: none;
+}
+
+.chapter-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chapter-info h3 {
+    color: var(--text);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.chapter-status {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 0;
+    text-transform: uppercase;
+}
+
+.chapter-status.completed {
+    background: var(--primary);
+    color: white;
+}
+
+.chapter-status.coming-soon {
+    background: rgba(138, 180, 248, 0.2);
+    color: var(--text);
+    border: 1px solid var(--secondary);
+}
+
+.chapter-content {
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.chapter-item.active .chapter-content {
+    padding: 1.5rem;
+    max-height: 500px;
+}
+
+.chapter-description {
+    margin-bottom: 1.5rem;
+}
+
+.chapter-description p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin: 0;
+}
+
+.chapter-review {
+    width: 100%;
+    font-size: 0.7rem;
+    padding: 0.8rem;
+}
+
+.coming-soon-overlay {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--secondary);
+}
+
+.coming-soon-overlay span {
+    font-size: 0.8rem;
+    color: var(--text);
+    opacity: 0.7;
+}
+
+/* Достижения */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    background: rgba(20, 25, 55, 0.6);
+    border: 2px solid rgba(138, 180, 248, 0.3);
+    padding: 1rem;
+    border-radius: 0;
+    transition: all 0.3s ease;
+}
+
+.achievement-item.unlocked {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px rgba(255, 110, 199, 0.2);
+}
+
+.achievement-item.locked {
+    opacity: 0.5;
+    filter: grayscale(1);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    margin-right: 1rem;
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-info h4 {
+    color: var(--text);
+    font-size: 0.8rem;
+    margin: 0 0 0.5rem 0;
+    text-transform: uppercase;
+}
+
+.achievement-info p {
+    font-size: 0.7rem;
+    color: var(--text);
+    opacity: 0.8;
+    margin: 0;
+}
+
+.achievement-date {
+    font-size: 0.7rem;
+    color: var(--accent);
+}
+
+/* Контейнер для силуэта */
+.silhouette-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+}
+
+.silhouette-character {
+    width: 80px;
+    height: 120px;
+    background: 
+        radial-gradient(ellipse at 50% 20%, rgba(0, 0, 0, 0.9) 0%, transparent 70%),
+        linear-gradient(to bottom, 
+            transparent 0%,
+            rgba(0, 0, 0, 0.9) 20%,
+            rgba(0, 0, 0, 0.9) 80%,
+            transparent 100%);
+    border-radius: 40% 40% 0 0;
+    animation: silhouette-float 4s ease-in-out infinite;
+    box-shadow: 
+        0 0 30px rgba(0, 0, 0, 0.8),
+        0 0 60px rgba(42, 10, 74, 0.6),
+        inset 0 -10px 20px rgba(138, 43, 226, 0.3);
+    filter: blur(0.5px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.silhouette-character::before {
+    content: '';
+    position: absolute;
+    top: 25%;
+    left: 30%;
+    width: 15px;
+    height: 8px;
+    background: rgba(138, 43, 226, 0.6);
+    border-radius: 50%;
+    box-shadow: 
+        20px 0 0 rgba(138, 43, 226, 0.6),
+        0 25px 0 rgba(138, 43, 226, 0.4),
+        20px 25px 0 rgba(138, 43, 226, 0.4);
+    filter: blur(1px);
+}
+
+.silhouette-character:hover {
+    transform: scale(1.1);
+    animation: silhouette-pulse 1s ease-in-out infinite;
+}
+
+.silhouette-dialog {
+    position: absolute;
+    bottom: 140px;
+    right: 0;
+    background: rgba(15, 20, 45, 0.95);
+    border: 2px solid var(--accent);
+    padding: 1rem;
+    border-radius: 0;
+    width: 250px;
+    box-shadow: 0 0 20px rgba(255, 110, 199, 0.4);
+    animation: dialog-appear 0.3s ease-out;
+}
+
+.silhouette-dialog::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 20px;
+    border: 5px solid transparent;
+    border-top-color: var(--accent);
+}
+
+.dialog-text {
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: var(--text);
+    text-align: center;
+}
+
+@keyframes silhouette-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes silhouette-pulse {
+    0%, 100% { 
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    }
+    50% { 
+        transform: scale(1.15);
+        box-shadow: 
+            0 0 40px rgba(0, 0, 0, 0.9),
+            0 0 80px rgba(42, 10, 74, 0.8);
+    }
+}
+
+@keyframes dialog-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .company-nav {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+    
+    .company-main {
+        padding: 140px 1rem 1rem;
+    }
+    
+    .progress-container,
+    .chapter-header {
+        padding: 1rem;
+    }
+    
+    .chapter-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .silhouette-container {
+        bottom: 1rem;
+        right: 1rem;
+    }
+    
+    .silhouette-character {
+        width: 60px;
+        height: 90px;
+    }
+    
+    .silhouette-dialog {
+        width: 200px;
+        right: -50px;
+    }
+}
